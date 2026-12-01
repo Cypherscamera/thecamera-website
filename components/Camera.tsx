@@ -88,7 +88,8 @@ export default function Camera() {
     const l = lookAt.findLastIndex((t) => v >= t) + 1;
     if (l !== passed.current) setLook((passed.current = l));
     // The split slides in from the right edge once; after that it's yours to drag.
-    if (v > 0.79 && v < 0.86) split.set(transform(v, [0.8, 0.85], [100, 50]));
+    // A fast jump past the window would leave the seam parked off-screen, so it still lands at the middle.
+    if (v > 0.79 && (v < 0.86 || split.get() > 95)) split.set(transform(v, [0.8, 0.85], [100, 50]));
   });
 
   // The scene waits out the time card, like Offline Social's ride.

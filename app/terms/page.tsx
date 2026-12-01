@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Doc from "@/components/Doc";
 import { ISSUES } from "../content";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <Doc eyebrow="The Camera: God Mode" title="Terms" updated="December 1, 2026">
+    <Doc eyebrow="The Camera: God Mode" title="Terms" path="/terms" updated="December 1, 2026">
       <h2>1. Licence</h2>
       <p>
         The Camera: God Mode (the &ldquo;app&rdquo;) is licensed to you, not sold, under Apple&rsquo;s{" "}
@@ -58,7 +59,7 @@ export default function Terms() {
 
       <h2>8. Privacy</h2>
       <p>
-        See the <a href="/privacy">privacy policy</a>. In short: no account, no tracking, and no data collected off your device.
+        See the <Link href="/privacy">privacy policy</Link>. In short: no account, no tracking, and no data collected off your device.
       </p>
 
       <h2>9. Changes</h2>

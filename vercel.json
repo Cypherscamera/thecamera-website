@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/get", "destination": "https://apps.apple.com/app/id6834465465", "statusCode": 302 },
+    { "source": "/download", "destination": "https://apps.apple.com/app/id6834465465", "statusCode": 302 }
+  ]
+}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { APP_STORE } from "@/app/content";
+import { guides } from "@/app/guides";
 
 const nav = [
   { href: "/#features", label: "Features" },
@@ -12,7 +13,7 @@ const nav = [
 export default function Chrome({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-linear-to-b from-black/70 to-transparent">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-black/55 backdrop-blur-xl backdrop-saturate-150">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-10">
           <Link href="/" className="flex items-center gap-2.5 rounded-lg" aria-label="The Camera: God Mode, home">
             <Image src="/app-icon.png" alt="" width={32} height={32} className="rounded-[9px] ring-1 ring-white/15" priority />
@@ -37,6 +38,13 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
       </header>
       {children}
       <footer className="border-t border-fg/10 px-4 pb-12 pt-10 sm:px-10">
+        <nav aria-label="Guides" className="mx-auto mb-10 flex max-w-6xl flex-wrap gap-x-5 gap-y-2.5 text-[14px]">
+          {guides.map((g) => (
+            <Link key={g.slug} href={`/${g.slug}`} className="opacity-55 transition-opacity hover:opacity-100">
+              {g.nav}
+            </Link>
+          ))}
+        </nav>
         <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em]">
             {[

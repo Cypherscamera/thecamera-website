@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Doc from "@/components/Doc";
 import { ISSUES } from "../content";
@@ -21,14 +22,14 @@ const qa: [string, React.ReactNode][] = [
       Refunds are handled by Apple. Visit <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, sign in, and choose the purchase.
     </>,
   ],
-  ["Does the app need an account?", <>No. There is no account or sign-in. See the <a href="/privacy">privacy policy</a>.</>],
+  ["Does the app need an account?", <>No. There is no account or sign-in. See the <Link href="/privacy">privacy policy</Link>.</>],
   ["Can I use an external monitor?", "Yes. The app offers clean HDMI and USB-C external monitor output."],
   ["Where is the teleprompter?", "It drops from the Dynamic Island while you record."],
 ];
 
 export default function Support() {
   return (
-    <Doc eyebrow="The Camera: God Mode" title="Support">
+    <Doc eyebrow="The Camera: God Mode" title="Support" path="/support">
       <p>Answers to common questions. Something else, or found a bug? Open an issue and we will reply there.</p>
       <p>
         <a

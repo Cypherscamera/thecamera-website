@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import Camera from "@/components/Camera";
 import { Bulge, Credits, Cta, Reveal } from "@/components/ui";
@@ -63,7 +64,7 @@ export default function Home() {
           </div>
           <Reveal>
             <p className="mt-10 max-w-[60ch] text-[15px] leading-relaxed opacity-60">
-              No account. No tracking. Your footage stays on your device. <a href="/privacy" className="underline underline-offset-2 hover:opacity-100">Privacy policy</a>.
+              No account. No tracking. Your footage stays on your device. <Link href="/privacy" className="underline underline-offset-2 hover:opacity-100">Privacy policy</Link>.
             </p>
           </Reveal>
         </div>
@@ -93,9 +94,9 @@ export default function Home() {
           </div>
           <p className="mt-6 max-w-[70ch] text-[13px] leading-relaxed opacity-50">
             Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in iPhone Settings. See the{" "}
-            <a href="/terms" className="underline underline-offset-2">
+            <Link href="/terms" className="underline underline-offset-2">
               terms
-            </a>
+            </Link>
             .
           </p>
         </div>

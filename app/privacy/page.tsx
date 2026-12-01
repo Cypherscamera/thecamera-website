@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <Doc eyebrow="The Camera: God Mode" title="Privacy" updated="December 1, 2026">
+    <Doc eyebrow="The Camera: God Mode" title="Privacy" path="/privacy" updated="December 1, 2026">
       <p>This policy covers The Camera: God Mode for iPhone (the &ldquo;app&rdquo;) and this website. The short version: the app does not collect your data.</p>
 
       <h2>Summary</h2>
