@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+  --font-display: var(--font-archivo);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Final Commit's camera chapter palette: after dark. */
+:root {
+  --bg: #0d0b09;
+  --fg: #efe7da;
+  --accent: #ff453a;
+}
+
+html {
+  overflow-x: clip;
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Poster type: Archivo at its narrowest and heaviest. Width is an axis, so titles can morph. */
+.display {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+}
+
+/* Print grain over everything. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: screen;
+}
+
+@keyframes blink {
+  50% { opacity: 0.15; }
+}
+/* The iris breathing open and shut, slowly. */
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+/* Long-form pages (privacy, terms, support). */
+@layer components {
+  .prose-doc h2 { margin-top: 2.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .prose-doc h3 { margin-top: 1.5rem; font-weight: 600; }
+  .prose-doc p, .prose-doc li { margin-top: 0.75rem; line-height: 1.7; color: color-mix(in oklch, var(--fg) 78%, transparent); }
+  .prose-doc ul, .prose-doc ol { padding-left: 1.25rem; }
+  .prose-doc ul { list-style: disc; }
+  .prose-doc ol { list-style: decimal; }
+  .prose-doc a { text-decoration: underline; text-underline-offset: 3px; }
+  .prose-doc a:hover { color: var(--accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A pinned full-screen scene. iOS 26 Safari paints a solid bar tint over any sticky box sized like the viewport;
+   past 1.05x the viewport it is skipped. A transparent bottom border adds the height off-screen. */
+@layer components {
+  .stage {
+    height: 106lvh;
+    border-bottom: 6lvh solid transparent;
+    margin-bottom: -6lvh;
+    background-clip: padding-box;
+  }
+}
