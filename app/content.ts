@@ -1,6 +1,6 @@
 // Every claim here comes from the App Store listing (the camera repo, docs/aso/app-store-metadata.md).
 export const SITE = "https://thecamera.finalcommit.dev";
-export const APP_STORE = "https://apps.apple.com/app/id6834465465";
+export const APP_STORE = "https://apps.apple.com/us/app/the-camera-god-mode/id6834465465";
 export const REPO = "https://github.com/Cypherscamera/thecamera-website";
 export const ISSUES = `${REPO}/issues`;
 

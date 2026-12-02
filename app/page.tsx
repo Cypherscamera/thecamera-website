@@ -44,15 +44,13 @@ export default function Home() {
       <section id="features" className="scroll-mt-20 px-4 py-24 sm:px-10">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <Eyebrow>Everything in the app</Eyebrow>
-            <h2 className="display mt-4 max-w-[14ch] text-[clamp(44px,7vw,104px)]">One camera. Every tool.</h2>
+            <h2 className="display max-w-[14ch] text-[clamp(44px,7vw,104px)]">One camera. Every tool.</h2>
           </Reveal>
           <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-fg/10 bg-fg/10 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
               <Reveal key={f.title} delay={(i % 3) * 0.06} className="h-full">
                 <article className="group h-full bg-bg p-7 transition-colors duration-500 hover:bg-[#15120f] sm:p-8">
-                  <p className="font-mono text-[11px] tabular-nums opacity-40">0{i + 1}</p>
-                  <h3 className="display mt-3 text-[40px] transition-colors duration-500 group-hover:text-accent">{f.title}</h3>
+                  <h3 className="display text-[40px] transition-colors duration-500 group-hover:text-accent">{f.title}</h3>
                   <ul className="mt-5 space-y-2 text-[15px] leading-relaxed opacity-75">
                     {f.items.map((it) => (
                       <li key={it}>{it}</li>
@@ -73,8 +71,7 @@ export default function Home() {
       <section id="pricing" className="scroll-mt-20 px-4 py-24 sm:px-10">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <Eyebrow>The Camera Pro</Eyebrow>
-            <h2 className="display mt-4 text-[clamp(44px,7vw,104px)]">Pricing</h2>
+            <h2 className="display text-[clamp(44px,7vw,104px)]">Pricing</h2>
             <p className="mt-5 max-w-[48ch] text-[16px] leading-relaxed opacity-75">One subscription unlocks the whole app. Billed through your Apple ID.</p>
           </Reveal>
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
@@ -105,8 +102,7 @@ export default function Home() {
       <section id="faq" className="scroll-mt-20 px-4 py-24 sm:px-10">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.6fr]">
           <Reveal>
-            <Eyebrow>Questions</Eyebrow>
-            <h2 className="display mt-4 text-[clamp(44px,7vw,104px)]">FAQ</h2>
+            <h2 className="display text-[clamp(44px,7vw,104px)]">FAQ</h2>
           </Reveal>
           <div className="border-t border-fg/10">
             {faq.map((f) => (
